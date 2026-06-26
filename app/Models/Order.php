@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Order extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'discount_code_id',
+        'total',
+        'status',
+        'address',
+        'shipping_method',
+        'payment_method',
+        'shipping_cost',
+        'payment_id',
+        'payment_status',
+        
+    ];
+
+    protected $casts = [
+        'total' => 'decimal:2',
+        'shipping_cost' => 'decimal:2',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function discountCode()
+    {
+        return $this->belongsTo(DiscountCode::class);
+    }
+
+    public function orderItems()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+}
